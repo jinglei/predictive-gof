@@ -14,6 +14,6 @@ pl <- lapply(seq_along(sets), function(i) {
                   s$se_median, s$p05, s$p01, sets[[i]][[3]])
   zhist(zlong(x), br, title = sets[[i]][[2]], note = note)
 })
-p <- (pl[[1]] / pl[[2]] + plot_layout(guides = "collect")) & theme(legend.position = "top")
-ggsave("paper_figures_tables/figures/fig_5d_power.pdf", p, width = 4.6, height = 5.4, device = cairo_pdf)
+p <- ((pl[[1]] | pl[[2]]) + plot_layout(guides = "collect")) & theme(legend.position = "top")
+ggsave("paper_figures_tables/figures/fig_5d_power.pdf", p, width = 7.2, height = 3.4, device = cairo_pdf)
 cat("-> paper_figures_tables/figures/fig_5d_power.pdf\n")
